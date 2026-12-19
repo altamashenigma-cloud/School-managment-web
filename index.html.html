@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>EduDesk School Management</title>
+<meta name="claude:search" content="School management system with role-based logins for admin, teacher, student and parent. Manage students, teachers, classes, subjects, attendance, exam results with report cards, fee vouchers and receipts, and notices. Modern EdTech dashboard with light and dark mode.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f1f5f9;--cd:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--ac:#4f46e5;--gl:rgba(255,255,255,.7);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1120;--cd:#151e32;--tx:#e8edf6;--mu:#93a0b8;--bd:#26324a;--ac:#818cf8;--gl:rgba(21,30,50,.7);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1120;--cd:#151e32;--tx:#e8edf6;--mu:#93a0b8;--bd:#26324a;--ac:#818cf8;--gl:rgba(21,30,50,.7);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{display:flex;min-height:100vh}
+nav{width:220px;flex:none;background:var(--cd);border-right:1px solid var(--bd);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+nav h1{font-size:18px;margin:0 8px 16px;color:var(--ac)}
+nav a{display:block;padding:9px 12px;border-radius:8px;color:var(--mu);cursor:pointer;margin:2px 0;position:relative;transition:.2s}
+nav a:hover{background:var(--bg);color:var(--tx)}
+nav a.on{color:var(--ac);background:var(--bg);font-weight:600}
+nav a.on:before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--ac);animation:gr .25s}
+@keyframes gr{from{transform:scaleY(0)}}
+main{flex:1;min-width:0}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 24px;background:var(--gl);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+#v{padding:24px;max-width:1200px;animation:fi .3s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:16px;animation:fi .4s both;animation-delay:calc(var(--i,0)*60ms);transition:.2s}
+.card.h:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px}
+.g2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.k{font-size:26px;font-weight:700}.mu{color:var(--mu)}
+.b{border:1px solid var(--bd);background:var(--cd);padding:7px 12px;border-radius:8px;cursor:pointer;transition:.15s}
+.b:hover{border-color:var(--ac)}.b.p{background:var(--ac);border-color:var(--ac);color:#fff}.b.d{color:#dc2626}.b.s{padding:3px 8px;font-size:12px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase}
+.tag{padding:2px 8px;border-radius:99px;font-size:12px;background:var(--bg)}.ok{color:#16a34a}.no{color:#dc2626}.wn{color:#d97706}
+.bar{display:flex;gap:6px}.bar .b.on{background:var(--ac);color:#fff}
+.av{width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:inline-grid;place-items:center;font-size:12px;margin-right:8px;vertical-align:middle}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--gl);backdrop-filter:blur(14px);border-left:1px solid var(--bd);padding:20px;transform:translateX(105%);transition:.3s;z-index:20;overflow:auto}
+#dr.o{transform:none}#dr label{display:block;margin:10px 0 4px;color:var(--mu);font-size:12px}
+#ts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:40}
+.t{background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:10px;margin-top:6px;animation:fi .3s}
+.sk{height:80px;border-radius:14px;background:linear-gradient(90deg,var(--bd),var(--bg),var(--bd));background-size:200%;animation:sh 1s infinite}
+@keyframes sh{to{background-position:-200%}}
+#lg{min-height:100vh;display:grid;place-items:center;padding:20px}
+#doc{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;overflow:auto;padding:20px}
+#doc .pg{background:#fff;color:#111;max-width:720px;margin:0 auto;padding:28px;border-radius:10px}
+#doc .pg table th,#doc .pg table td{border-bottom:1px solid #ddd;color:#111}
+.hid{display:none!important}
+@media(max-width:760px){nav{position:fixed;bottom:0;top:auto;height:auto;width:100%;display:flex;overflow-x:auto;z-index:10;padding:6px;border-top:1px solid var(--bd)}nav h1{display:none}nav a{white-space:nowrap}nav a.on:before{display:none}#v{padding:14px 12px 80px}}
+@media print{body>*:not(#doc){display:none!important}#doc{position:static;background:none;padding:0}.np{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="lg"></div><div id="app" class="hid"></div><aside id="dr"></aside><div id="ts"></div><div id="doc" class="hid"></div>
+<script>
+const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),uid=()=>Math.random().toString(36).slice(2,8);
+const K='edudesk1',today=()=>new Date().toISOString().slice(0,10),ago=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+const SUB=['English','Mathematics','Computer Science','Physics','Chemistry','Biology'];
+function seed(){const d={subjects:SUB.map((n,i)=>({id:'s'+i,name:n,code:n.slice(0,3).toUpperCase()+'10'+i,tch:'t'+i%4,cls:'c0'})),
+teachers:['Ayesha Khan','Bilal Ahmed','Sana Malik','Imran Shah'].map((n,i)=>({id:'t'+i,tid:'T-10'+i,name:n,email:n.split(' ')[0].toLowerCase()+'@school.edu',phone:'0300-55500'+i,qual:['MSc','MPhil','MEd','PhD'][i],subj:'s'+i,address:'Karachi',joined:'2020-0'+(i+1)+'-01'})),
+classes:['A','B','C'].map((x,i)=>({id:'c'+i,name:'Grade 8 – '+x,tch:'t'+i})),students:[],exams:['Midterm','Final','Monthly Test'].map((n,i)=>({id:'e'+i,name:n})),marks:{},att:{},fees:[],
+notices:[{id:uid(),title:'Winter break announced',type:'Holiday',body:'School closed 24 Dec – 3 Jan.',date:ago(1)},{id:uid(),title:'Midterm exam schedule',type:'Exam Schedule',body:'Exams begin Monday 8:30 AM.',date:ago(3)},{id:uid(),title:'Parent–teacher meeting',type:'Important',body:'Saturday 10 AM in the main hall.',date:ago(5)}]};
+const N=['Hamza Raza','Fatima Noor','Ali Hassan','Zainab Iqbal','Usman Tariq','Maryam Saeed','Omar Farooq','Hira Aslam','Danish Ali','Laiba Khan','Saad Mehmood','Nimra Yousuf'];
+N.forEach((n,i)=>d.students.push({id:'st'+i,sid:'S-2026-'+(101+i),name:n,guardian:'Mr. '+n.split(' ')[1],dob:'2012-0'+(i%9+1)+'-15',gender:i%2?'Female':'Male',phone:'0321-77700'+(10+i),address:'Block '+(i+1)+', Karachi',cls:'c'+i%3,adm:ago(10+i*9)}));
+d.students.forEach((s,i)=>{d.marks['e0|'+s.id]={};SUB.forEach((_,j)=>d.marks['e0|'+s.id]['s'+j]=45+((i*17+j*13)%55));
+d.fees.push({id:uid(),sid:s.id,item:'Tuition – Dec 2026',amount:8000,paid:i%3?8000:(i%2?3000:0)});
+for(let k=1;k<=7;k++){const key=ago(k)+'|'+s.cls;(d.att[key]=d.att[key]||{})[s.id]=(i*k)%7==0?'A':(i+k)%9==0?'L':'P'}});return d}
+let D;try{D=JSON.parse(localStorage.getItem(K))}catch(x){}D=D||seed();const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(x){}};
+const toast=m=>{const t=document.createElement('div');t.className='t';t.textContent=m;$('#ts').append(t);setTimeout(()=>t.remove(),2400)};
+const nm=(l,id)=>(D[l].find(x=>x.id==id)||{}).name||'—',grade=p=>p>=90?'A+':p>=80?'A':p>=70?'B':p>=60?'C':p>=50?'D':'F',money=n=>'Rs '+Number(n).toLocaleString();
+const ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2);
+let U=null,V='dash',F={},conf=null;
+const USERS={admin:{role:'admin',name:'Admin Office'},teacher:{role:'teacher',name:'Ayesha Khan',tid:'t0'},student:{role:'student',name:'Hamza Raza',sid:'st0'},parent:{role:'parent',name:'Parent of Hamza',sid:'st0'}};
+const NAV={admin:['dash','students','teachers','classes','subjects','attendance','results','fees','notices'],teacher:['dash','attendance','results','notices'],student:['dash','attendance','results','fees','notices']};NAV.parent=NAV.student;
+const TT={dash:'Dashboard',students:'Students',teachers:'Teachers',classes:'Classes & Sections',subjects:'Subjects',attendance:'Attendance',results:'Results',fees:'Fees',notices:'Notices'};
+/* generic CRUD schema: [key,label,type] */
+const S={students:{f:[['sid','Student ID / Reg. No'],['name','Full Name'],['guardian','Father / Guardian'],['dob','Date of Birth','date'],['gender','Gender',['Male','Female']],['phone','Contact'],['address','Address'],['cls','Class & Section','classes'],['adm','Admission Date','date']],c:['sid','name','cls','phone']},
+teachers:{f:[['tid','Teacher ID'],['name','Full Name'],['email','Email','email'],['phone','Contact'],['qual','Qualification'],['subj','Subject Specialization','subjects'],['address','Address'],['joined','Joining Date','date']],c:['tid','name','email','subj']},
+classes:{f:[['name','Class & Section (e.g. Grade 8 – A)'],['tch','Class Teacher','teachers']],c:['name','tch','_n']},
+subjects:{f:[['name','Subject Name'],['code','Code'],['tch','Teacher','teachers'],['cls','Class','classes']],c:['name','code','tch','cls']},
+notices:{f:[['title','Title'],['type','Type',['Announcement','Exam Schedule','Holiday','Important']],['body','Message','area'],['date','Date','date']],c:['title','type','date']}};
+const show=(f,v)=>Array.isArray(f[2])||!['classes','teachers','subjects'].includes(f[2])?e(v):e(nm(f[2],v));
+const own=()=>D.students.find(s=>s.id==U.sid);
+function login(r){U=USERS[r];V='dash';$('#lg').classList.add('hid');$('#app').classList.remove('hid');shell()}
+function boot(){$('#lg').innerHTML=`<div class="card" style="max-width:400px;width:100%"><h1 style="color:var(--ac);margin:0">EduDesk</h1><p class="mu">School management system. Pick a demo role to sign in.</p>${Object.entries({admin:'Admin – full access',teacher:'Teacher – attendance & marks',student:'Student – own records',parent:'Parent – linked child'}).map(([k,t])=>`<button class="b" style="width:100%;margin:5px 0;text-align:left" data-a="login" data-id="${k}"><b>${k[0].toUpperCase()+k.slice(1)}</b> <span class="mu">${t}</span></button>`).join('')}</div>`}
+function shell(){$('#app').innerHTML=`<nav><h1>🎓 EduDesk</h1>${NAV[U.role].map(k=>`<a data-a="go" data-id="${k}" class="${k==V?'on':''}">${TT[k]}</a>`).join('')}</nav><main><header><b>${TT[V]}</b><span><button class="b s" data-a="theme">◐ Theme</button> <span class="mu">${e(U.name)} · ${U.role}</span> <button class="b s" data-a="out">Sign out</button></span></header><div id="v"><div class="g"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div></main>`;setTimeout(render,180)}
+function render(){if(!NAV[U.role].includes(V))V='dash';const el=$('#v');el.style.animation='none';el.offsetWidth;el.style.animation='';
+el.innerHTML=({dash,students:()=>list('students'),teachers:()=>list('teachers'),classes:()=>list('classes'),subjects:()=>list('subjects'),notices:()=>list('notices'),attendance:att,results:res,fees})[V]();
+document.querySelectorAll('[data-n]').forEach(n=>{const t=+n.dataset.n,p=n.dataset.p||'',m=matchMedia('(prefers-reduced-motion:reduce)').matches;let s=null;const f=ts=>{s=s||ts;const r=m?1:Math.min((ts-s)/900,1);n.textContent=p+Math.round(t*r).toLocaleString();if(r<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+const pct=sid=>{let t=0,p=0;for(const k in D.att){const v=D.att[k][sid];if(v){t++;if(v!='A')p++}}return t?Math.round(p/t*100):0};
+function dash(){const st=D.students,col=D.fees.reduce((a,f)=>a+f.paid,0),pend=D.fees.filter(f=>f.paid<f.amount).length;
+let kp;if(U.role=='admin')kp=[['Students',st.length],['Teachers',D.teachers.length],['Classes',D.classes.length],['Subjects',D.subjects.length],['Fees Collected',col,'Rs '],['Pending Fee Records',pend]];
+else if(U.role=='teacher')kp=[['My Classes',1],['Students',st.length],['Subjects',D.subjects.length]];
+else{const o=own();kp=[['Attendance %',pct(o.id)],['Pending Fee Records',D.fees.filter(f=>f.sid==o.id&&f.paid<f.amount).length]]}
+const days=[6,5,4,3,2,1].map(n=>{const d=ago(n);let t=0,p=0;for(const k in D.att)if(k.startsWith(d))for(const s in D.att[k]){t++;if(D.att[k][s]!='A')p++}return[d.slice(5),t?Math.round(p/t*100):0]});
+const ch=`<svg viewBox="0 0 300 120" width="100%">${days.map((d,i)=>`<rect x="${12+i*48}" y="${100-d[1]*.9}" width="30" height="${d[1]*.9}" rx="5" fill="var(--ac)"><animate attributeName="height" from="0" to="${d[1]*.9}" dur=".7s"/><animate attributeName="y" from="100" to="${100-d[1]*.9}" dur=".7s"/></rect><text x="${27+i*48}" y="114" font-size="9" text-anchor="middle" fill="var(--mu)">${d[0]}</text><text x="${27+i*48}" y="${96-d[1]*.9}" font-size="9" text-anchor="middle" fill="var(--tx)">${d[1]}%</text>`).join('')}</svg>`;
+return`<div class="g">${kp.map((k,i)=>`<div class="card h" style="--i:${i}"><div class="mu">${k[0]}</div><div class="k" data-n="${k[1]}" data-p="${k[2]||''}">0</div></div>`).join('')}</div>
+<div class="g2"><div class="card" style="--i:6"><b>Attendance overview (last 6 days)</b>${ch}</div>
+<div class="card" style="--i:7"><b>Recent admissions</b>${[...st].sort((a,b)=>b.adm.localeCompare(a.adm)).slice(0,5).map(s=>`<div style="padding:6px 0"><span class="av">${ini(s.name)}</span>${e(s.name)} <span class="mu">· ${e(nm('classes',s.cls))}</span></div>`).join('')}</div>
+<div class="card" style="--i:8"><b>Notices &amp; announcements</b>${D.notices.map(n=>`<div style="padding:6px 0"><span class="tag">${e(n.type)}</span> <b>${e(n.title)}</b><div class="mu">${e(n.body)}</div></div>`).join('')}</div></div>`}
+function list(k){const s=S[k],q=(F.q||'').toLowerCase(),admin=U.role=='admin'||(k=='notices'&&U.role=='teacher');let rows=D[k];
+if(q)rows=rows.filter(r=>JSON.stringify(r).toLowerCase().includes(q));if(k=='students'&&F.c)rows=rows.filter(r=>r.cls==F.c);
+const cn=c=>c=='_n'?'Students':s.f.find(f=>f[0]==c)[1];
+return`<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><input style="max-width:240px" id="q" placeholder="Search…" value="${e(F.q||'')}" data-a="q">${k=='students'?`<select style="max-width:180px" data-a="fc"><option value="">All classes</option>${D.classes.map(c=>`<option value="${c.id}" ${F.c==c.id?'selected':''}>${e(c.name)}</option>`).join('')}</select><button class="b" data-a="doc" data-id="slist">🖨 Student list</button>`:''}${k=='teachers'?`<button class="b" data-a="doc" data-id="tlist">🖨 Teacher list</button>`:''}${admin?`<button class="b p" data-a="add" data-id="${k}">+ Add</button>`:''}</div>
+<div class="tb"><table><tr>${s.c.map(c=>`<th>${cn(c)}</th>`).join('')}${admin?'<th></th>':''}</tr>${rows.map(r=>`<tr>${s.c.map((c,i)=>`<td>${c=='_n'?D.students.filter(x=>x.cls==r.id).length:show(s.f.find(f=>f[0]==c),r[c])}</td>`).join('').replace('<td>','<td>'+(k=='students'||k=='teachers'?`<span class="av">${ini(r.name)}</span>`:''))}${admin?`<td><button class="b s" data-a="edit" data-id="${k}|${r.id}">Edit</button> <button class="b s d" data-a="del" data-id="${k}|${r.id}">${conf==k+r.id?'Confirm?':'Delete'}</button></td>`:''}</tr>`).join('')||'<tr><td class="mu">No records</td></tr>'}</table></div></div>`}
+function drawer(h){const d=$('#dr');d.innerHTML=h+`<button class="b" style="margin-top:12px" data-a="close">Cancel</button>`;d.classList.add('o')}
+function form(k,id){const s=S[k],r=id?D[k].find(x=>x.id==id):{};drawer(`<h3>${id?'Edit':'Add'} ${k.replace(/s$/,'')}</h3>${s.f.map(f=>{const t=f[2],v=r[f[0]]??'';let o=Array.isArray(t)?t.map(x=>[x,x]):['classes','teachers','subjects'].includes(t)?D[t].map(x=>[x.id,x.name]):null;
+return`<label>${f[1]}</label>`+(o?`<select name="${f[0]}">${o.map(x=>`<option value="${e(x[0])}" ${x[0]==v?'selected':''}>${e(x[1])}</option>`).join('')}</select>`:t=='area'?`<textarea name="${f[0]}">${e(v)}</textarea>`:`<input name="${f[0]}" type="${t=='date'?'date':t=='email'?'email':'text'}" value="${e(v)}">`)}).join('')}<button class="b p" style="margin-top:12px" data-a="save" data-id="${k}|${id||''}">Save</button>`)}
+function saveForm(k,id){const s=S[k],o={};let bad=0;s.f.forEach(f=>{const el=$('#dr [name='+f[0]+']');o[f[0]]=el.value.trim();el.style.borderColor='';if(!o[f[0]]&&['sid','name','tid','title'].includes(f[0])||f[2]=='email'&&o[f[0]]&&!/^\S+@\S+\.\S+$/.test(o[f[0]])){el.style.borderColor='#dc2626';bad=1}});
+if(bad)return toast('Please fix highlighted fields');if(id)Object.assign(D[k].find(x=>x.id==id),o);else D[k].unshift({id:uid(),...o});save();$('#dr').classList.remove('o');toast(id?'Updated':'Created');render()}
+function att(){const staff=U.role!='student'&&U.role!='parent';if(!staff){const o=own();const rows=Object.keys(D.att).filter(k=>D.att[k][o.id]).sort().reverse();return`<div class="card"><div class="k">${pct(o.id)}%</div><div class="mu">Overall attendance (Present + Late)</div><table>${rows.map(k=>{const v=D.att[k][o.id];return`<tr><td>${k.split('|')[0]}</td><td class="${v=='A'?'no':v=='L'?'wn':'ok'}">${{P:'Present',A:'Absent',L:'Late'}[v]}</td></tr>`}).join('')}</table></div>`}
+F.d=F.d||today();F.ac=F.ac||'c0';const key=F.d+'|'+F.ac,m=D.att[key]||{},q=(F.q||'').toLowerCase();
+return`<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><input type="date" style="max-width:160px" value="${F.d}" data-a="ad"><select style="max-width:180px" data-a="ac">${D.classes.map(c=>`<option value="${c.id}" ${F.ac==c.id?'selected':''}>${e(c.name)}</option>`).join('')}</select><input style="max-width:200px" placeholder="Search student" value="${e(F.q||'')}" data-a="q"><button class="b" data-a="allp">All present</button></div><div class="tb"><table><tr><th>Student</th><th>Mark</th><th>Overall %</th></tr>${D.students.filter(s=>s.cls==F.ac&&s.name.toLowerCase().includes(q)).map(s=>`<tr><td><span class="av">${ini(s.name)}</span>${e(s.name)}</td><td><div class="bar">${[['P','Present'],['A','Absent'],['L','Late']].map(x=>`<button class="b s ${m[s.id]==x[0]?'on':''}" data-a="mk" data-id="${s.id}|${x[0]}">${x[1]}</button>`).join('')}</div></td><td>${pct(s.id)}%</td></tr>`).join('')}</table></div></div>`}
+const rowCalc=(ex,sid)=>{const m=D.marks[ex+'|'+sid]||{};const t=SUB.length*100,o=SUB.reduce((a,_,j)=>a+(+m['s'+j]||0),0),p=Math.round(o/t*1000)/10;return{t,o,p,g:grade(p)}};
+function res(){F.ex=F.ex||'e0';F.rc=F.rc||'c0';const staff=U.role=='admin'||U.role=='teacher',ex=`<select style="max-width:180px" data-a="ex">${D.exams.map(x=>`<option value="${x.id}" ${F.ex==x.id?'selected':''}>${x.name}</option>`).join('')}</select>`;
+if(!staff)return`<div class="card" style="margin-bottom:12px">${ex}</div><div class="card">${cardHtml(U.sid,F.ex)}<button class="b p np" data-a="doc" data-id="card|${U.sid}">🖨 Open printable card</button></div>`;
+return`<div class="card"><div style="display:flex;gap:8px;margin-bottom:12px">${ex}<select style="max-width:180px" data-a="rc">${D.classes.map(c=>`<option value="${c.id}" ${F.rc==c.id?'selected':''}>${e(c.name)}</option>`).join('')}</select>${U.role=='admin'?'<button class="b" data-a="ne">+ Exam</button>':''}</div><div class="tb"><table><tr><th>Student</th>${SUB.map(s=>`<th>${s.slice(0,4)}</th>`).join('')}<th>Total</th><th>%</th><th>Grade</th><th></th></tr>${D.students.filter(s=>s.cls==F.rc).map(s=>{const m=D.marks[F.ex+'|'+s.id]||{},c=rowCalc(F.ex,s.id);return`<tr id="r${s.id}"><td>${e(s.name)}</td>${SUB.map((_,j)=>`<td><input type="number" min="0" max="100" style="width:64px" value="${m['s'+j]??''}" data-a="mrk" data-id="${s.id}|s${j}"></td>`).join('')}<td class="t">${c.o}/${c.t}</td><td class="p">${c.p}%</td><td class="g"><b>${c.g}</b></td><td><button class="b s" data-a="doc" data-id="card|${s.id}">Result card</button></td></tr>`}).join('')}</table></div></div>`}
+function cardHtml(sid,ex){const s=D.students.find(x=>x.id==sid),m=D.marks[ex+'|'+sid]||{},c=rowCalc(ex,sid);return`<h2 style="margin:0">EduDesk School – Result Card</h2><p>${nm('exams',ex)} · ${e(s.name)} (${e(s.sid)}) · ${e(nm('classes',s.cls))}</p><table style="width:100%"><tr><th>Subject</th><th>Obtained</th><th>Total</th><th>Grade</th></tr>${SUB.map((n,j)=>`<tr><td>${n}</td><td>${m['s'+j]??'—'}</td><td>100</td><td>${m['s'+j]==null?'—':grade(+m['s'+j])}</td></tr>`).join('')}<tr><th>Total</th><th>${c.o}</th><th>${c.t}</th><th>${c.g}</th></tr></table><p><b>Percentage: ${c.p}%</b> · ${c.p>=50?'Pass':'Fail'}</p>`}
+function fees(){const staff=U.role=='admin';let rows=D.fees.filter(f=>staff||f.sid==U.sid);const q=(F.q||'').toLowerCase();if(q)rows=rows.filter(f=>(D.students.find(s=>s.id==f.sid)?.sid||'').toLowerCase().includes(q)||nm('students',f.sid).toLowerCase().includes(q));
+const paid=rows.reduce((a,f)=>a+f.paid,0),due=rows.reduce((a,f)=>a+f.amount-f.paid,0);
+return`<div class="g"><div class="card"><div class="mu">Paid</div><div class="k">${money(paid)}</div></div><div class="card"><div class="mu">Pending</div><div class="k no">${money(due)}</div></div></div><div class="card">${staff?`<div style="display:flex;gap:8px;margin-bottom:12px"><input style="max-width:240px" placeholder="Search by Student ID" value="${e(F.q||'')}" data-a="q"><button class="b p" data-a="addfee">+ Fee record</button><button class="b" data-a="doc" data-id="pend">🖨 Pending report</button></div>`:''}<div class="tb"><table><tr><th>Student</th><th>Item</th><th>Amount</th><th>Paid</th><th>Status</th><th></th></tr>${rows.map(f=>{const s=D.students.find(x=>x.id==f.sid),st=f.paid>=f.amount?'Paid':f.paid?'Partial':'Pending';return`<tr><td>${e(s.name)} <span class="mu">${e(s.sid)}</span></td><td>${e(f.item)}</td><td>${money(f.amount)}</td><td>${money(f.paid)}</td><td class="${st=='Paid'?'ok':'wn'}">${st}</td><td>${staff&&st!='Paid'?`<button class="b s" data-a="pay" data-id="${f.id}">Record payment</button> `:''}<button class="b s" data-a="doc" data-id="vch|${f.id}">Voucher</button>${f.paid?` <button class="b s" data-a="doc" data-id="rcp|${f.id}">Receipt</button>`:''}</td></tr>`}).join('')}</table></div></div>`}
+function docHtml(id){const[a,b]=id.split('|');const hd='<h2 style="margin:0">EduDesk School</h2>';
+if(a=='card')return cardHtml(b,F.ex||'e0');
+if(a=='vch'||a=='rcp'){const f=D.fees.find(x=>x.id==b),s=D.students.find(x=>x.id==f.sid);return`${hd}<h3>${a=='vch'?'Fee Voucher':'Payment Receipt'} #${f.id.toUpperCase()}</h3><p>${e(s.name)} (${e(s.sid)}) · ${e(nm('classes',s.cls))}<br>Date: ${today()}</p><table style="width:100%"><tr><th>Item</th><th>Amount</th><th>Paid</th><th>Balance</th></tr><tr><td>${e(f.item)}</td><td>${money(f.amount)}</td><td>${money(f.paid)}</td><td>${money(f.amount-f.paid)}</td></tr></table>${a=='vch'?'<p>Due within 10 days of issue.</p>':'<p><b>Received with thanks.</b></p>'}`}
+if(a=='pend')return`${hd}<h3>Pending Fee Report</h3><table style="width:100%"><tr><th>Student</th><th>Item</th><th>Balance</th></tr>${D.fees.filter(f=>f.paid<f.amount).map(f=>`<tr><td>${e(nm('students',f.sid))}</td><td>${e(f.item)}</td><td>${money(f.amount-f.paid)}</td></tr>`).join('')}</table>`;
+if(a=='slist')return`${hd}<h3>Student List</h3><table style="width:100%"><tr><th>ID</th><th>Name</th><th>Class</th><th>Contact</th></tr>${D.students.map(s=>`<tr><td>${e(s.sid)}</td><td>${e(s.name)}</td><td>${e(nm('classes',s.cls))}</td><td>${e(s.phone)}</td></tr>`).join('')}</table>`;
+return`${hd}<h3>Teacher List</h3><table style="width:100%"><tr><th>ID</th><th>Name</th><th>Subject</th><th>Email</th></tr>${D.teachers.map(t=>`<tr><td>${e(t.tid)}</td><td>${e(t.name)}</td><td>${e(nm('subjects',t.subj))}</td><td>${e(t.email)}</td></tr>`).join('')}</table>`}
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,id=t.dataset.id;
+if(a=='login')login(id);else if(a=='out'){location.reload()}
+else if(a=='go'){V=id;F={};shell()}
+else if(a=='theme'){const r=document.documentElement,d=r.dataset.theme=='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'}
+else if(a=='add'){form(id)}else if(a=='edit'){form(...id.split('|'))}
+else if(a=='del'){const[k,i]=id.split('|');if(conf==k+i){D[k]=D[k].filter(x=>x.id!=i);conf=null;save();toast('Deleted');render()}else{conf=k+i;render();setTimeout(()=>{conf=null},3000)}}
+else if(a=='save')saveForm(...id.split('|'));else if(a=='close')$('#dr').classList.remove('o');
+else if(a=='mk'){const[s,v]=id.split('|'),k=F.d+'|'+F.ac;(D.att[k]=D.att[k]||{})[s]=v;save();render();toast('Attendance marked')}
+else if(a=='allp'){const k=F.d+'|'+F.ac;D.att[k]=D.att[k]||{};D.students.filter(s=>s.cls==F.ac).forEach(s=>D.att[k][s.id]='P');save();render();toast('All marked present')}
+else if(a=='doc'){$('#doc').innerHTML=`<div class="np" style="text-align:center;color:#fff;margin-bottom:10px">Use the artifact’s Export → PDF to print. <button class="b" data-a="dc">Close</button></div><div class="pg">${docHtml(id)}</div>`;$('#doc').classList.remove('hid')}
+else if(a=='dc')$('#doc').classList.add('hid');
+else if(a=='ne'){drawer('<h3>New exam</h3><label>Name</label><input id="en" placeholder="e.g. Monthly Test 2"><button class="b p" style="margin-top:12px" data-a="sne">Create</button>')}
+else if(a=='sne'){const n=$('#en').value.trim();if(!n)return;D.exams.push({id:'e'+uid(),name:n});save();$('#dr').classList.remove('o');toast('Exam created');render()}
+else if(a=='addfee'){drawer(`<h3>Add fee record</h3><label>Student</label><select id="fs">${D.students.map(s=>`<option value="${s.id}">${e(s.name)} (${e(s.sid)})</option>`).join('')}</select><label>Type</label><select id="fi"><option>Tuition – Jan 2027</option><option>Admission Fee</option><option>Exam Fee</option></select><label>Amount</label><input id="fa" type="number" value="8000"><button class="b p" style="margin-top:12px" data-a="sfee">Save</button>`)}
+else if(a=='sfee'){const am=+$('#fa').value;if(!(am>0))return toast('Enter a valid amount');D.fees.unshift({id:uid(),sid:$('#fs').value,item:$('#fi').value,amount:am,paid:0});save();$('#dr').classList.remove('o');toast('Fee record added');render()}
+else if(a=='pay'){const f=D.fees.find(x=>x.id==id);drawer(`<h3>Record payment</h3><p class="mu">Balance ${money(f.amount-f.paid)}</p><input id="pa" type="number" value="${f.amount-f.paid}"><button class="b p" style="margin-top:12px" data-a="spay" data-id="${id}">Confirm payment</button>`)}
+else if(a=='spay'){const f=D.fees.find(x=>x.id==id),v=+$('#pa').value;if(!(v>0))return toast('Enter a valid amount');f.paid=Math.min(f.amount,f.paid+v);save();$('#dr').classList.remove('o');toast('Payment recorded');render()}});
+document.addEventListener('input',ev=>{const t=ev.target,a=t.dataset.a;if(a=='mrk'){const[s,j]=t.dataset.id.split('|'),k=F.ex+'|'+s;let v=Math.max(0,Math.min(100,+t.value));D.marks[k]=D.marks[k]||{};if(t.value==='')delete D.marks[k][j];else D.marks[k][j]=v;save();const c=rowCalc(F.ex,s),r=$('#r'+s);r.querySelector('.t').textContent=c.o+'/'+c.t;r.querySelector('.p').textContent=c.p+'%';r.querySelector('.g').innerHTML='<b>'+c.g+'</b>'}
+else if(a=='q'){F.q=t.value;const p=t.selectionStart;render();const n=$('#q')||document.querySelector('[data-a=q]');n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener('change',ev=>{const t=ev.target,a=t.dataset.a,m={fc:'c',ad:'d',ac:'ac',ex:'ex',rc:'rc'};if(m[a]){F[m[a]]=t.value;render()}});
+boot();
+</script></body></html>
